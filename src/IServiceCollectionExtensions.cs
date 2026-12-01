@@ -21,16 +21,14 @@ public static class IServiceCollectionExtensions
     {
         foreach (var serviceToBeTraced in traceableServices)
         {
-            services.Decorate(
-                serviceToBeTraced,
-                (decorated) =>
-                    typeof(TraceDecorator<>)
-                        .MakeGenericType(serviceToBeTraced)
-                        .GetMethod("Create")
-                        ?.Invoke(null, [decorated])
-                    ?? throw new InvalidOperationException(
-                        $"Method 'Create' not found on type 'TraceDecorator<{serviceToBeTraced.Name}>'"
-                    )
+            services.Decorate(serviceToBeTraced, (decorated) =>
+                typeof(TraceDecorator<>)
+                    .MakeGenericType(serviceToBeTraced)
+                    .GetMethod("Create")
+                    ?.Invoke(null, [decorated])
+                ?? throw new InvalidOperationException(
+                    $"Method 'Create' not found on type 'TraceDecorator<{serviceToBeTraced.Name}>'"
+                )
             );
         }
 
@@ -64,16 +62,14 @@ public static class IServiceCollectionExtensions
 
         foreach (var serviceToBeTraced in traceableServices)
         {
-            services.Decorate(
-                serviceToBeTraced,
-                (decorated) =>
-                    typeof(TraceDecorator<>)
-                        .MakeGenericType(serviceToBeTraced)
-                        .GetMethod("Create")
-                        ?.Invoke(null, [decorated])
-                    ?? throw new InvalidOperationException(
-                        $"Method 'Create' not found on type 'TraceDecorator<{serviceToBeTraced.Name}>'"
-                    )
+            services.Decorate(serviceToBeTraced, (decorated) =>
+                typeof(TraceDecorator<>)
+                    .MakeGenericType(serviceToBeTraced)
+                    .GetMethod("Create")
+                    ?.Invoke(null, [decorated])
+                ?? throw new InvalidOperationException(
+                    $"Method 'Create' not found on type 'TraceDecorator<{serviceToBeTraced.Name}>'"
+                )
             );
         }
 
@@ -94,16 +90,14 @@ public static class IServiceCollectionExtensions
 
         foreach (var serviceToBeTraced in traceableServices)
         {
-            services.Decorate(
-                serviceToBeTraced,
-                (decorated) =>
-                    typeof(TraceDecorator<>)
-                        .MakeGenericType(serviceToBeTraced)
-                        .GetMethod("Create")
-                        ?.Invoke(null, [decorated])
-                    ?? throw new InvalidOperationException(
-                        $"Method 'Create' not found on type 'TraceDecorator<{serviceToBeTraced.Name}>'"
-                    )
+            services.Decorate(serviceToBeTraced, (decorated) =>
+                typeof(TraceDecorator<>)
+                    .MakeGenericType(serviceToBeTraced)
+                    .GetMethod("Create")
+                    ?.Invoke(null, [decorated])
+                ?? throw new InvalidOperationException(
+                    $"Method 'Create' not found on type 'TraceDecorator<{serviceToBeTraced.Name}>'"
+                )
             );
         }
 
